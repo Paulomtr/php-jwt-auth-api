@@ -1,0 +1,17 @@
+{
+    "name": "paulo/api-teste",
+    "autoload": {
+        "psr-4": {
+            "Paulo\\ApiTeste\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Paulomtr",
+            "email": "Paulo-mtr@hotmail.com"
+        }
+    ],
+    "require": {
+        "firebase/php-jwt": "^7.0"
+    }
+}
