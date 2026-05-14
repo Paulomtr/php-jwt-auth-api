@@ -66,9 +66,10 @@ class ApiController
 
     $token = JWT::encode(
     $payload,
-    'minha_chave_super_secreta_123456789_token_api',
+    $_ENV['JWT_SECRET'],
     'HS256'
 );
+
 
     return [
         'success' => true,
@@ -100,7 +101,7 @@ public function validateToken(): array
         $decoded = JWT::decode(
             $token,
             new Key(
-                'minha_chave_super_secreta_123456789_token_api',
+                $_ENV['JWT_SECRET'],
                 'HS256'
             )
         );
