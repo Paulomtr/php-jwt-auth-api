@@ -6,10 +6,7 @@ $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 
 $dotenv->safeLoad();
 
-// var_dump($_ENV);
-// die;
-
-use Paulo\ApiTeste\Controller\ApiController;
+use Paulo\ApiTeste\Controllers\ApiController;
 
 header('Content-Type: application/json');
 
@@ -28,8 +25,16 @@ switch ($uri) {
         break;
 
     case '/login':
-    $response = $controller->login();
-    break;
+        $response = $controller->login();
+        break;
+
+    case '/db-test':
+        $response = $controller->dbTest();
+        break;
+
+    case '/register':
+        $response = $controller->register();
+        break;
 
     default:
         http_response_code(404);
